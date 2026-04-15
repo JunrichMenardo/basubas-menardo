@@ -13,6 +13,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // \App\Models\User::factory(10)->create();
+        // Run payment method seeder
+        $this->call([
+            UserSeeder::class,
+            PaymentMethodSeeder::class,
+            ShoeSeeder::class,
+        ]);
     }
 }

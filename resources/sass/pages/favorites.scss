@@ -1,0 +1,151 @@
+// Favorites Page Styles
+.favorites-page {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+
+  h1 {
+    margin-bottom: 2rem;
+  }
+
+  .no-favorites {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    p {
+      font-size: 1.2rem;
+      color: #7f8c8d;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-continue-shopping {
+      display: inline-block;
+      background-color: #3498db;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: #2980b9;
+      }
+    }
+  }
+
+  .favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+
+    .favorite-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      }
+
+      .product-image {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+        background-color: #ecf0f1;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .product-info {
+        padding: 1rem;
+
+        h3 {
+          font-size: 1rem;
+          margin-bottom: 0.5rem;
+          color: #2c3e50;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .brand {
+          color: #7f8c8d;
+          font-size: 0.875rem;
+          margin-bottom: 0.25rem;
+        }
+
+        .category {
+          color: #95a5a6;
+          font-size: 0.8rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .price {
+          font-size: 1.3rem;
+          color: #27ae60;
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+        }
+
+        .stock {
+          font-size: 0.875rem;
+          color: #e74c3c;
+          margin-bottom: 1rem;
+        }
+
+        .action-buttons {
+          display: flex;
+          gap: 0.5rem;
+
+          button {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+
+            &.btn-add-cart {
+              background-color: #3498db;
+              color: white;
+
+              &:hover {
+                background-color: #2980b9;
+              }
+            }
+
+            &.btn-remove-favorite {
+              background-color: #e74c3c;
+              color: white;
+              flex: 0 0 auto;
+
+              &:hover {
+                background-color: #c0392b;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive Favorites
+@media (max-width: 768px) {
+  .favorites-page {
+    .favorites-grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+  }
+}
